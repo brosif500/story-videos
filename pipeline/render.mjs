@@ -6,7 +6,7 @@ const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.ur
 const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const p=await b.newPage(); await p.setViewport({width:1080,height:1920});
 p.on('pageerror',e=>console.log('ERR',e.message)); p.on('console',m=>{const t=m.text();if(!/GPU stall|PCFSoft|404/.test(t))console.log(t);});
-await p.goto('http://localhost:8125/video.html'); await p.waitForFunction('window.ready',{timeout:180000});
+await p.goto('http://localhost:8125/'+(process.env.PAGE||'video.html')); await p.waitForFunction('window.ready',{timeout:180000});
 const mode=process.argv[2];
 if(mode==='stills'){fs.mkdirSync('stills',{recursive:true});
  for(const t of process.argv.slice(3)){const d=await p.evaluate(t=>window.renderFrame(t),+t);fs.writeFileSync(`stills/t${String(t).padStart(6,'0')}.jpg`,Buffer.from(d.split(',')[1],'base64'));}}

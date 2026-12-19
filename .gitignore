@@ -1,0 +1,6 @@
+pipeline/node_modules/
+pipeline/stills/
+pipeline/parts/
+pipeline/*.wav
+pipeline/lines.json
+pipeline/package-lock.json

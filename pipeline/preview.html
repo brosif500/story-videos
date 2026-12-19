@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><style>html,body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { makeChar, shirtTex, hairClumps, mat, box } from './chars2.js';
+import { makeCat, judgeAcc, makeDog, makeFish, makeBowl } from './pets.js';
+import { OWNER, MITTENS, JUDGE } from './cast.js';
+const W=1080,H=1920;const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.shadowMap.enabled=true;R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(R.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color(0x9fd8ff);
+s.add(new THREE.HemisphereLight(0xffffff,0xb09070,1.6));const l=new THREE.DirectionalLight(0xfff2dd,2.4);l.position.set(6,14,12);l.castShadow=true;Object.assign(l.shadow.camera,{left:-14,right:14,top:14,bottom:-14});l.shadow.mapSize.set(2048,2048);s.add(l);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(60,60),mat(0xc89060));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;s.add(fl);
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(60,30),mat(0x3a6ad0));wall.position.set(0,15,-6);s.add(wall);
+const cam=new THREE.PerspectiveCamera(40,W/H,.1,300);
+const judge=makeCat(JUDGE);judge.g.position.set(-3.2,4.6,-1);s.add(judge.g);
+// judge stand for the lineup
+box(4,4.6,2.2,mat(0x8a5230),-3.2,2.3,-.6,s,.1);
+const own=makeChar(OWNER);own.g.position.set(2.4,0,-1.5);s.add(own.g);own.setFace('worried');
+const dog=makeDog({face:'happy'});dog.g.position.set(-2.8,0,4.4);dog.g.rotation.y=.5;dog.g.scale.setScalar(.75);s.add(dog.g);
+const cat=makeCat(MITTENS);cat.g.position.set(.1,0,4.6);cat.g.scale.setScalar(.75);s.add(cat.g);
+const bowl=makeBowl({r:1.5});bowl.position.set(2.9,0,4.6);s.add(bowl);const fish=makeFish({face:'smug'});fish.g.position.set(2.9,1.5,4.7);fish.g.rotation.y=-.8;fish.g.scale.setScalar(.85);s.add(fish.g);
+cam.position.set(0,7.5,27);cam.lookAt(0,3.4,0);cam.fov=36;cam.updateProjectionMatrix();
+window.renderFrame=()=>{R.render(s,cam);return R.domElement.toDataURL('image/jpeg',.92);};
+window.scenes=[[0,1]];window.ready=true;
+</script></body></html>
