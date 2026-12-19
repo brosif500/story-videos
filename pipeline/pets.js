@@ -107,7 +107,7 @@ export function makeDog(o={}){
 /* goldfish: front-facing face, swishing tail */
 export function makeFish(o={}){
   const g=new THREE.Group(),body=new THREE.Group();g.add(body);
-  const om=mat(o.col??0xff6a00,{r:.35,e:0xff5a00,ei:.18}),fin=new THREE.MeshStandardMaterial({color:0xffb060,roughness:.4,transparent:true,opacity:.92,side:THREE.DoubleSide});
+  const om=mat(o.col??0xff8c1a,{r:.55}),fin=new THREE.MeshStandardMaterial({color:0xffb060,roughness:.4,transparent:true,opacity:.92,side:THREE.DoubleSide});
   box(1.1,1.0,1.5,om,0,0,0,body,.42);box(.8,.35,1.0,mat(0xffc27a,{r:.4}),0,-.42,.05,body,.15);
   const tail=new THREE.Group();tail.position.set(0,0,-.75);body.add(tail);
   for(const s of [-1,1]){const f=box(.08,.65,.8,fin,0,s*.28,-.35,tail,.04);f.rotation.x=s*.55;}
@@ -128,8 +128,8 @@ export function fishFace(kind){if(ffc[kind])return ffc[kind];return ffc[kind]=ca
 
 /* fish bowl with gravel + castle; o.big for the new tank */
 export function makeBowl(o={}){const g=new THREE.Group();const R=o.r||2.2;
-  const glass=new THREE.MeshPhysicalMaterial({color:0xdff4ff,roughness:.05,transmission:0,transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false});
-  const water=new THREE.MeshStandardMaterial({color:0x7ad8ff,roughness:.1,transparent:true,opacity:.16,depthWrite:false});
+  const glass=new THREE.MeshPhysicalMaterial({color:0xdff4ff,roughness:.05,transmission:0,transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false});
+  const water=new THREE.MeshStandardMaterial({color:0x7ad8ff,roughness:.1,transparent:true,opacity:.11,depthWrite:false});
   const gl=new THREE.Mesh(new THREE.SphereGeometry(R,40,28,0,Math.PI*2,.5,Math.PI-.5),glass);gl.position.y=R*.92;g.add(gl);
   const wt=new THREE.Mesh(new THREE.SphereGeometry(R*.97,40,28,0,Math.PI*2,.75,Math.PI-.75),water);wt.position.y=R*.92;g.add(wt);
   const top=new THREE.Mesh(new THREE.CircleGeometry(R*.97*Math.sin(.75),40),water);top.rotation.x=-Math.PI/2;top.position.y=R*.92+R*.97*Math.cos(.75);g.add(top);

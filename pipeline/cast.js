@@ -9,7 +9,7 @@ export const OWNER={skin:0xf2c999,face:'smile',scale:1,
     g.fillStyle='#ffffff';g.beginPath();g.ellipse(128,92,26,22,0,0,7);g.fill();for(const [x,y] of [[92,58],[112,44],[144,44],[164,58]]){g.beginPath();g.ellipse(x,y,11,13,0,0,7);g.fill();}
     g.strokeStyle='#fff';g.lineWidth=5;g.beginPath();g.moveTo(110,0);g.lineTo(104,40);g.moveTo(146,0);g.lineTo(152,40);g.stroke();}),
   sleeve:0x4a8cf0,sleeveLen:'long',armSkin:false,
-  pantsTex:shirtTex('#c9a874'),shoes:0x2a2a2a,
+  pantsTex:shirtTex('#c9a874'),shoes:0xf2f2f2,
   hair:(head)=>{const m=mat(0x6a3e1e,{r:.7});
     hairClumps(head,m,[[-.45,1.2,.32],[0,1.28,.38],[.45,1.2,.32],[-.55,1.15,-.1],[.55,1.15,-.1],[0,1.25,-.35],[-.3,1.1,-.58],[.3,1.1,-.58],[.2,1.42,.15,.7],[-.25,1.4,0,.7]],.36);}};
 
