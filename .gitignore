@@ -4,3 +4,4 @@ pipeline/parts/
 pipeline/*.wav
 pipeline/lines.json
 pipeline/package-lock.json
+pipeline/*.log
