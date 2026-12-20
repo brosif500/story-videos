@@ -20,14 +20,21 @@ L = [
  ("N","Tiny bowl. Same plastic castle. Being named Bubbles.",1.05,.4),
  ("N","The owner had no defense.",1.0,.45),
  ("N","Bubbles won. A bigger tank. A new castle. And... the house.",1.0,.5),
- ("N","So now Bubbles lives in the house... and the owner lives in the bowl.",0.98,.6),
+ ("N","So now Bubbles lives in the house... and the owner lives in the bowl.",0.98,.6,"lives"),
  ("N","So... what would your pet sue you for?",0.95,1.4),
 ]
 sr=24000; out=[np.zeros(int(.25*sr),np.float32)]; t=.25; lines=[]
-for who,txt,sp,p in L:
-    a,sr=k.create(txt,voice=V[who],speed=sp,lang="en-us"); a=a.astype(np.float32)
+NEXT_START={15:47.609}  # keep later timing fixed (shots already rendered)
+for i,(who,txt,sp,p,*fix) in enumerate(L):
+    if fix:  # force short-i "lives" (lɪvz, not laɪvz)
+        ph=k.tokenizer.phonemize(txt,"en-us").replace("lˈaɪvz","lˈɪvz")
+        a,sr=k.create(ph,voice=V[who],speed=sp,lang="en-us",is_phonemes=True)
+    else:
+        a,sr=k.create(txt,voice=V[who],speed=sp,lang="en-us")
+    a=a.astype(np.float32)
     nz=np.where(np.abs(a)>0.01)[0]; a=a[max(nz[0]-200,0):nz[-1]+800]
     lines.append({"who":who,"text":txt,"start":round(t,3),"end":round(t+len(a)/sr,3)})
+    if i in NEXT_START: p=NEXT_START[i]-(t+len(a)/sr)
     out+=[a,np.zeros(int(p*sr),np.float32)]; t+=len(a)/sr+p
 v=np.concatenate(out); v=v/np.abs(v).max()*0.9
 sf.write("narration.wav",v,sr); json.dump(lines,open("lines.json","w"),indent=0)
