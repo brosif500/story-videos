@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><style>html,body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { makeChar, mat, box } from './chars2.js';
+import { MIA_KID, MIA_OLD, SAM_OLD, DAD, JAKE, pauseBand } from './pausecast.js';
+const W=1080,H=1920;const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.shadowMap.enabled=true;R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(R.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color(0x9fd8ff);
+s.add(new THREE.HemisphereLight(0xffffff,0x80a060,1.6));const l=new THREE.DirectionalLight(0xfff2dd,2.4);l.position.set(6,14,12);l.castShadow=true;Object.assign(l.shadow.camera,{left:-14,right:14,top:14,bottom:-14});l.shadow.mapSize.set(2048,2048);s.add(l);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(80,80),mat(0x6cc04a));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;s.add(fl);
+const fence=mat(0xffffff);for(let x=-20;x<=20;x+=1.4)box(.9,3,.3,fence,x,1.5,-8,s,.1);box(42,.4,.2,fence,0,2.2,-7.8,s,.05);
+const cam=new THREE.PerspectiveCamera(36,W/H,.1,300);
+const put=(o,x,z,ry,face,used)=>{const c=makeChar(o);c.g.position.set(x,0,z);c.g.rotation.y=ry;s.add(c.g);if(face)c.setFace(face);pauseBand(c,used);c.la.rotation.x=-.5;return c;};
+put(DAD,-3.4,-1,.2,'grin',true);put(MIA_OLD,0,0,0,'smile',false);put(SAM_OLD,3.3,-1,-.2,'smile',false);
+put(MIA_KID,-1.8,4.2,.15,'grin',false);put(JAKE,1.8,4.2,-.15,'smug',true);
+cam.position.set(0,9,30);cam.lookAt(0,3.2,0);
+window.renderFrame=()=>{R.render(s,cam);return R.domElement.toDataURL('image/jpeg',.92);};
+window.scenes=[[0,1]];window.ready=true;
+</script></body></html>
