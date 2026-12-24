@@ -29,7 +29,8 @@ export const DAEDALUS={skin:0xd9a070,face:'smile',scale:1.02,armSkin:true,
 const featherTex=canvasTex(64,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#fffdf6');gr.addColorStop(.75,'#f4ead2');gr.addColorStop(1,'#c89a5a');
   g.fillStyle=gr;g.beginPath();g.moveTo(32,0);g.quadraticCurveTo(64,40,58,200);g.quadraticCurveTo(32,262,6,200);g.quadraticCurveTo(0,40,32,0);g.fill();
   g.strokeStyle='rgba(150,120,80,.6)';g.lineWidth=3;g.beginPath();g.moveTo(32,6);g.lineTo(32,250);g.stroke();});
-const fMat=new THREE.MeshStandardMaterial({map:featherTex,transparent:true,alphaTest:.4,side:THREE.DoubleSide,roughness:.8,emissive:0x5a4a30,emissiveIntensity:.35});
+export const fMat=new THREE.MeshStandardMaterial({map:featherTex,transparent:true,alphaTest:.4,side:THREE.DoubleSide,roughness:.8,emissive:0x5a4a30,emissiveIntensity:.35});
+export function makeFeather(len=1.6,w=.5){const f=new THREE.Mesh(new THREE.PlaneGeometry(w,len),fMat);f.castShadow=true;return f;}
 export function makeWings(){
   const g=new THREE.Group(), waxM=mat(0xf0c040,{r:.35});
   const side=(s)=>{const w=new THREE.Group();const feathers=[];
@@ -42,5 +43,6 @@ export function makeWings(){
   const L=side(-1),R=side(1);L.position.set(-.6,3.75,-.62);R.position.set(.6,3.75,-.62);g.add(L,R);
   return {g,L,R,waxM,
     flap(t,amp=.45,spd=5,open=1){const a=Math.sin(t*spd)*amp+.12;L.rotation.set(0,.3-.3*open+.15,-a+(1-open)*-1.1);R.rotation.set(0,-.3+.3*open-.15,a+(1-open)*1.1);},
+    fly(t,amp=.45,spd=6){const a=Math.sin(t*spd)*amp;L.rotation.set(0,-a,0);R.rotation.set(0,a,0);},
     fold(){this.flap(0,0,0,0);}};
 }
