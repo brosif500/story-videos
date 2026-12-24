@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><style>html,body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { makeChar, mat, box } from './chars2.js';
+import { ICARUS, DAEDALUS, makeWings } from './icarus-cast.js';
+const W=1080,H=1920;const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.shadowMap.enabled=true;R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(R.domElement);
+const s=new THREE.Scene();
+const sky=document.createElement('canvas');sky.width=4;sky.height=256;const sg=sky.getContext('2d');const gr=sg.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#3d9cf0');gr.addColorStop(1,'#bfe8ff');sg.fillStyle=gr;sg.fillRect(0,0,4,256);
+const st=new THREE.CanvasTexture(sky);st.colorSpace=THREE.SRGBColorSpace;s.background=st;
+s.add(new THREE.HemisphereLight(0xffffff,0xb09070,1.5));const l=new THREE.DirectionalLight(0xfff2dd,2.3);l.position.set(6,14,12);l.castShadow=true;Object.assign(l.shadow.camera,{left:-14,right:14,top:14,bottom:-14});l.shadow.mapSize.set(2048,2048);s.add(l);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(60,60),mat(0xd8c49a));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;s.add(fl);
+for(let i=-3;i<=3;i++){box(.9,9,.9,mat(0xf4efe4),i*3.2,4.5,-6,s,.1);}box(24,1,2,mat(0xf4efe4),0,9.3,-6,s,.1);
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(200,40),mat(0x2a8ad8,{r:.25}));sea.rotation.x=-Math.PI/2;sea.position.set(0,-.5,-40);s.add(sea);
+const ic=makeChar(ICARUS);ic.g.position.set(-1.2,0,-1.5);ic.g.rotation.y=.15;s.add(ic.g);const wi=makeWings();ic.torso.add(wi.g);wi.flap(0,0,0,1);
+ic.la.rotation.z=-1.2;ic.ra.rotation.z=1.2;wi.flap(Math.PI/10,.4,5,1);
+const da=makeChar(DAEDALUS);da.g.position.set(3.4,0,3.5);da.g.rotation.y=-.45;da.la.rotation.x=-.5;s.add(da.g);da.ra.rotation.x=-.9;
+const cam=new THREE.PerspectiveCamera(36,W/H,.1,300);cam.position.set(0,6.5,30);cam.lookAt(0,4,0);
+const cam2=new THREE.PerspectiveCamera(36,W/H,.1,300);
+window.renderFrame=(t)=>{if(t==1){ic.g.rotation.y=.3;cam2.position.set(-8,5,-12);cam2.lookAt(-2.6,3.6,1);R.render(s,cam2);}else{ic.g.rotation.y=.15;R.render(s,cam);}return R.domElement.toDataURL('image/jpeg',.92);};
+window.scenes=[[0,1]];window.ready=true;
+</script></body></html>
