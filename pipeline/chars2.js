@@ -68,7 +68,7 @@ export function makeChar(o){
   const shoeM=mat(o.shoes??0x222222,{r:.45});
   const leg=(x)=>{const p=new THREE.Group();p.position.set(x,2,0);box(.98,2,1,pantsM,0,-1,0,p,.05);const dl=decal(pT,.96,1.9);dl.position.set(0,-1,.503);
     if(x>0){dl.material=dl.material.clone();dl.material.map=pT.clone();dl.material.map.needsUpdate=true;dl.material.map.offset.x=.5;dl.material.map.repeat.x=.5;}else{dl.material=dl.material.clone();dl.material.map=pT.clone();dl.material.map.needsUpdate=true;dl.material.map.repeat.x=.5;}
-    p.add(dl);box(1,.32,1.06,shoeM,0,-1.84,.03,p,.06);body.add(p);return p;};
+    p.add(dl);box(1.04,.32,1.12,shoeM,0,-1.84,.03,p,.06);body.add(p);return p;};
   const ll=leg(-.5), rl=leg(.5);
   const torso=new THREE.Group(); body.add(torso);
   box(2,2,1,torsoM,0,3,0,torso,.06);const td=decal(sT,1.98,1.98);td.position.set(0,3,.503);torso.add(td);

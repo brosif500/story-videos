@@ -5,7 +5,8 @@ k = Kokoro("/home/claude/tts/kokoro-v1.0.onnx", "/home/claude/tts/voices-v1.0.bi
 # Narrator C3 (0.75 fenrir + 0.25 onyx), Orpheus-style rework: a bit deeper/slower, 0.5 s lead-in
 N = 0.75*k.get_voice_style("am_fenrir") + 0.25*k.get_voice_style("am_onyx")
 FIX=[("ˈaɪkɑːɹɹəs","ˈɪkəɹəs"),("aɪkɑːɹɹəs","ˈɪkəɹəs"),("dˈiːdæləs","dˈɛdələs")]
-PITCH = 0.96  # render faster then stretch -> ~4% deeper at the same pace
+PITCH = 1.015
+FAST = 1.08  # render faster then stretch -> ~4% deeper at the same pace
 L = [
  ("His father built him wings... and gave him one warning.",.95,.55),
  ("Icarus and his dad, Daedalus, were trapped in a tower on the island of Crete, prisoners of a cruel king.",1.06,.35),
@@ -28,11 +29,11 @@ for i,(txt,sp,p) in enumerate(L):
     print(k.tokenizer.phonemize(txt,"en-us")[:60]) if i in (1,2,7,12) else None
     ph=k.tokenizer.phonemize(txt,"en-us")
     for x,y in FIX: ph=ph.replace(x,y)
-    a,sr=k.create(ph,voice=N,speed=sp/PITCH,lang="en-us",is_phonemes=True)
-    a=resample_poly(a.astype(np.float64),100,int(100*PITCH)).astype(np.float32)
+    a,sr=k.create(ph,voice=N,speed=sp*FAST/PITCH,lang="en-us",is_phonemes=True)
+    a=resample_poly(a.astype(np.float64),1000,int(round(1000*PITCH))).astype(np.float32)
     nz=np.where(np.abs(a)>0.01)[0]; a=a[max(nz[0]-200,0):nz[-1]+800]
     lines.append({"who":"N","text":txt.replace('"',''),"start":round(t,3),"end":round(t+len(a)/sr,3)})
-    out+=[a,np.zeros(int(p*sr),np.float32)]; t+=len(a)/sr+p
+    p=p/1.05; out+=[a,np.zeros(int(p*sr),np.float32)]; t+=len(a)/sr+p
 v=np.concatenate(out); v=v/np.abs(v).max()*0.9
 sf.write("narration.wav",v,sr); json.dump(lines,open("lines.json","w"),indent=0)
 for i,l in enumerate(lines): print(i,l['start'],l['end'],l['text'][:40])

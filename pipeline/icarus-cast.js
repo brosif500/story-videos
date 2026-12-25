@@ -43,6 +43,6 @@ export function makeWings(){
   const L=side(-1),R=side(1);L.position.set(-.6,3.75,-.62);R.position.set(.6,3.75,-.62);g.add(L,R);
   return {g,L,R,waxM,
     flap(t,amp=.45,spd=5,open=1){const a=Math.sin(t*spd)*amp+.12;L.rotation.set(0,.3-.3*open+.15,-a+(1-open)*-1.1);R.rotation.set(0,-.3+.3*open-.15,a+(1-open)*1.1);},
-    fly(t,amp=.45,spd=6){const a=Math.sin(t*spd)*amp;L.rotation.set(0,-a,0);R.rotation.set(0,a,0);},
+    fly(t,amp=.45,spd=6){const a=.04+(Math.sin(t*spd)+1)/2*amp;L.rotation.set(0,-a,0);R.rotation.set(0,a,0);},
     fold(){this.flap(0,0,0,0);}};
 }

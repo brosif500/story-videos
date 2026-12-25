@@ -126,7 +126,7 @@ island(){reseed(31);const s=new THREE.Scene();s.fog=new THREE.Fog(0xcfeaff,180,1
   box(9.4,.7,6.4,mat(0xf4efe4),0,5.5,0,tm,.1);const pd=new THREE.Mesh(new THREE.CylinderGeometry(0.01,4.2,1.6,3),mat(0xf4efe4));pd.rotation.set(0,0,0);pd.scale.set(1.15,1,.75);pd.position.y=6.6;pd.rotation.y=Math.PI/6;tm.add(pd);
   // ---- detail: path, flowers, bushes, rocks, vines, banners, dock, boats
   const sandM=new THREE.MeshStandardMaterial({color:0xe6d2a0,roughness:1});
-  for(let k=0;k<9;k++){const st2=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,.12,10),sandM);st2.position.set(Math.sin(k*.5)*1.5,.06,6.4+k*1.9);st2.receiveShadow=true;s.add(st2);}
+  for(let k=0;k<9;k++){const st2=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,.12,10),sandM);st2.position.set(Math.sin(k*.5)*1.5,.06+k*.008,6.4+k*1.9);st2.receiveShadow=true;s.add(st2);}
   const flc=[0xff5a7a,0xffd84a,0xffffff,0xb070ff,0xff8a3a];
   for(let k=0;k<70;k++){const a=rnd()*Math.PI*2,r=6+rnd()*17;const x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<3&&z>5)continue;
     const st3=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.5,4),mat(0x3a8a3a));st3.position.set(x,.25,z);s.add(st3);const fl=new THREE.Mesh(new THREE.SphereGeometry(.2,8,6),mat(flc[k%5],{r:.6}));fl.position.set(x,.55,z);s.add(fl);}
@@ -161,8 +161,8 @@ workshop(){reseed(41);const s=new THREE.Scene();s.background=new THREE.Color(0xc
   const pot=new THREE.Mesh(new THREE.CylinderGeometry(.6,.5,.7,16),mat(0x8a5a3a));pot.position.set(-1.8,3.15,0);tbl.add(pot);const wax=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.05,16),mat(0xf0c040,{r:.3}));wax.position.set(-1.8,3.48,0);tbl.add(wax);
   const cnd=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.8,10),mat(0xfff4e0));cnd.position.set(1.9,3.2,-.6);tbl.add(cnd);const flame=new THREE.Mesh(new THREE.SphereGeometry(.12,8,8),glow(0xffb040,1.5));flame.scale.y=1.8;flame.position.set(1.9,3.75,-.6);tbl.add(flame);
   const pl=new THREE.PointLight(0xffb060,5,8,1.6);pl.position.set(1.9,4.2,-.6);tbl.add(pl);
-  for(let i=0;i<16;i++){const f=makeFeather(1+rnd()*.5,.4);f.rotation.x=-Math.PI/2;f.rotation.z=rnd()*3;f.position.set(-.6+rnd()*2.2,2.8,(rnd()-.5)*2.2);tbl.add(f);}
-  for(let i=0;i<22;i++){const f=makeFeather(1+rnd()*.5,.4);f.rotation.x=-Math.PI/2;f.rotation.z=rnd()*3;f.position.set(3+rnd()*3,.04+i*.004,-4+rnd()*3);s.add(f);}
+  for(let i=0;i<16;i++){const f=makeFeather(1+rnd()*.5,.4);f.rotation.x=-Math.PI/2+(rnd()-.5)*.15;f.rotation.z=rnd()*3;f.position.set(-.6+rnd()*2.2,2.81+i*.012,(rnd()-.5)*2.2);tbl.add(f);}
+  for(let i=0;i<22;i++){const f=makeFeather(1+rnd()*.5,.4);f.rotation.x=-Math.PI/2+(rnd()-.5)*.15;f.rotation.z=rnd()*3;f.position.set(3+rnd()*3,.05+i*.015,-4+rnd()*3);s.add(f);}
   // blueprint parchment + shelves + jars
   const pa=new THREE.Mesh(new THREE.PlaneGeometry(3.2,3.2),new THREE.MeshStandardMaterial({map:parchTex,roughness:.9}));pa.position.set(-6.3,6.2,-7.2);pa.lookAt(0,6.2,0);s.add(pa);
   const sh=new THREE.Group();sh.position.set(6.6,0,-6.4);sh.lookAt(0,0,0);s.add(sh);for(const y of [4.2,6.2])box(4,.25,1.1,tw,0,y,0,sh,.03);
@@ -194,11 +194,11 @@ function seaAnim(st,T){st.st.offset.set(T*.004,T*.012);if(st.boats)st.boats.forE
 const I0=ICARUS, D0=DAEDALUS;
 // 0 hook: father presents the wings
 shot(0,ls(1)-.1,'workshop',(st,A)=>{const d=makeChar(D0),i=makeChar(I0);place(d,1.3,-1.6,-.45);place(i,-1.9,-.6,.55);A.add(d.g,i.g);
-  const w=makeWings();w.g.scale.setScalar(.62);w.g.position.set(.7,1.6,.2);w.g.rotation.y=-.45;w.flap(0,0,0,.85);A.add(w.g);return {d,i,w};},
- (st,{d,i,w},t)=>{resetPose(d);resetPose(i);idle(d,t);idle(i,t,1);d.la.rotation.set(-1.25,0,.2);d.ra.rotation.set(-1.25,0,-.2);
-  w.g.position.y=1.6+Math.sin(t*2)*.05;if(t<1.9){d.setFace('smile');i.setFace(t<.9?'smile':'shock');}else{talk(d,t,'smile','happy');i.setFace('happy');}
-  if(t>1.9){d.la.rotation.x=-1.0;d.ra.rotation.x=-.4;d.ra.rotation.z=.2;}
-  camMove(V(-.6,6.4,9.4),V(-.3,5.6,7.6),V(-.3,4.4,-1.2),V(-.2,4.3,-1),t/3.8,46);});
+  st.tbl.position.x=-6.2;const w=makeWings();w.g.scale.setScalar(.45);w.g.position.set(-.5,3.9,-5.2);w.flap(0,.0,0,1);A.add(w.g);const wd=mat(0x7a4a22);box(.35,5.6,.35,wd,-.5,2.8,-5.95,A,.05);box(2.2,.3,1.4,wd,-.5,.15,-5.95,A,.05);box(1.6,.25,.25,wd,-.5,5.5,-5.9,A,.05);place(d,1.0,-2.6,-.35);place(i,-2.0,-1.4,.5);return {d,i,w};},
+ (st,{d,i,w},t)=>{resetPose(d);resetPose(i);idle(d,t);idle(i,t,1);d.la.rotation.set(-.3,0,.1);d.ra.rotation.set(-2.3+Math.sin(t*2)*.08,0,.5);
+  if(t<1.9){d.setFace('smile');i.setFace(t<.9?'smile':'shock');}else{talk(d,t,'smile','happy');i.setFace('happy');}
+  
+  camMove(V(.2,6.6,9.2),V(.3,6.0,7.8),V(.2,5.2,-2),V(.3,5.0,-2),t/3.8,54);});
 // 1 island exterior, guards, cruel king
 shot(ls(1)-.1,ls(2)-.1,'island',(st,A)=>{const g1=guard(),g2=guard();place(g1,-2.1,6.6,0);place(g2,2.1,6.6,0);A.add(g1.g,g2.g);
   const d=makeChar({...D0,face:'sad'}),i=makeChar({...I0,face:'sad'});place(d,.75,5.5,0);place(i,-.8,5.6,0);d.g.position.y=20.6;i.g.position.y=20.6;A.add(d.g,i.g);return {g1,g2,d,i};},
@@ -207,7 +207,7 @@ shot(ls(1)-.1,ls(2)-.1,'island',(st,A)=>{const g1=guard(),g2=guard();place(g1,-2
   else if(t<4.2){camMove(V(2.4,5.2,25),V(1.8,4.8,22),V(0,4.2,6.6),V(0,4.3,6.6),(t-2.6)/1.6,40);g1.setFace('angry');}
   else{camMove(V(2.6,23.6,17),V(2.1,23.3,15.2),V(0,23.2,5.4),V(0,23.2,5.4),(t-4.2)/1.8,40);}});
 // 2 gathering feathers, gluing with wax
-shot(ls(2)-.1,ls(3)-.1,'workshop',(st,A)=>{const d=makeChar(D0),i=makeChar(I0);place(d,-3.6,-4.9,0);place(i,.8,-2.6,-.4);A.add(d.g,i.g);
+shot(ls(2)-.1,ls(3)-.1,'workshop',(st,A)=>{st.tbl.position.x=-3.2;const d=makeChar(D0),i=makeChar(I0);place(d,-3.6,-4.9,0);place(i,.8,-2.6,-.4);A.add(d.g,i.g);
   const w=makeWings();w.g.remove(w.L);w.R.position.set(0,0,0);w.g.scale.setScalar(.55);w.g.position.set(-4.9,2.83,-3.2);w.g.rotation.x=-Math.PI/2;A.add(w.g);
   const fl=[];for(let k=0;k<7;k++){const f=makeFeather(1.3,.45);f.userData={x:.6+k*.5,z:-5.5+k*.25,t0:k*.7,ph:k};A.add(f);fl.push(f);}
   const all=[...w.R.userData.feathers];return {d,i,w,fl,all};},
@@ -277,13 +277,13 @@ shot(ls(11)-.1,ls(12)-.1,'island',(st,A)=>{const i=rig(I0);A.add(i.f);const drop
 const FALL=ls(12)+1.75;
 shot(ls(12)-.1,FALL,'island',(st,A)=>{const i=rig({...I0,face:'shock'});A.add(i.f);i.w.L.userData.feathers.forEach((f,k)=>f.visible=k%2===0);i.w.R.userData.feathers.forEach((f,k)=>f.visible=k%3===0);
   const sp=splash(A,0,-12,420);const ff=fallingFeathers(A,10,V(0,0,0),4);return {i,sp,ff};},
- (st,{i,sp,ff},t,T)=>{seaAnim(st,T);const dur=FALL-(ls(12)-.1),k=clamp01(t/(dur-.35));const y=40-k*k*52;i.f.position.set(0,y,420);i.f.visible=y>-11.5;
+ (st,{i,sp,ff},t,T)=>{seaAnim(st,T);const dur=FALL-(ls(12)-.1),k=clamp01(t/(dur-.35));const y=40-k*k*52;i.f.position.set(0,y,420);i.f.visible=y>-6.5;
   i.tilt.rotation.x=-.6-t*3.2;i.c.la.rotation.set(-2.8,0,-.3+Math.sin(t*12)*.3);i.c.ra.rotation.set(-2.8,0,.3+Math.cos(t*12)*.3);i.w.flap(t,.4,12,1);
   ff.update(t,V(0,44-t*4,420));sp.update(t-(dur-.35));
-  cam.position.set(11,Math.max(-8.5,y+3),430);cam.lookAt(0,Math.max(-10.5,y),420);cam.fov=46;});
+  cam.position.set(14,-10.6,434);cam.lookAt(0,Math.max(-8.5,y*.8),420);cam.fov=46;});
 // 12b father flies on, alone
 shot(FALL,ls(13)-.1,'island',(st,A)=>{const d=rig({...D0,face:'cry'});A.add(d.f);return {d};},
- (st,{d},t,T)=>{seaAnim(st,T);d.f.position.set(-2+t*.8,16,450+t*9);flyPose(d,t,.3,4);d.f.rotation.y=.12;d.c.setFace('cry');d.c.head.rotation.x=-.3;
+ (st,{d},t,T)=>{seaAnim(st,T);d.f.position.set(-2+t*.8,16,450+t*9);flyPose(d,t,.3,4);d.f.rotation.y=.12;d.c.setFace('cry');d.c.head.rotation.x=-1.0;
   cam.position.set(8+t*.8,13.2,d.f.position.z+12);cam.lookAt(d.f.position.x,16.4,d.f.position.z);cam.fov=42;});
 // 13 one feather drifts onto the water
 shot(ls(13)-.1,ls(14)-.1,'island',(st,A)=>{const f=makeFeather(1.7,.55);A.add(f);const rp=new THREE.Mesh(new THREE.RingGeometry(.6,.85,40),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,side:THREE.DoubleSide}));rp.rotation.x=-Math.PI/2;A.add(rp);return {f,rp};},
