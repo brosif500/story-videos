@@ -45,7 +45,11 @@ export function faceTex(kind,fem=false,extra=''){
       case 'achoo': g.lineWidth=16;for(const [x,s] of [[L,1],[Rr,-1]]){g.beginPath();g.moveTo(x-30*s,EY-24);g.lineTo(x+24*s,EY);g.lineTo(x-30*s,EY+24);g.stroke();}g.beginPath();g.ellipse(256,345,44,40,0,0,7);g.fill();break;
       case 'happy': dots();lashes();openMouth(80,70,320);break;
       case 'blush': dots(20,28);lashes();smile(46,26,330,12);blush(.6);break;
+      case 'brave': brows(-16,EY-64,16);dots(22,28,6);lashes();g.lineWidth=14;g.beginPath();g.moveTo(206,345);g.quadraticCurveTo(256,362,306,345);g.stroke();break;
+      case 'smirk': dots(22,30);brows(-6,EY-66,12);g.lineWidth=14;g.beginPath();g.moveTo(200,330);g.quadraticCurveTo(270,370,320,312);g.stroke();break;
     }
+    // blink variant: erase the eyes and draw closed lids (only for faces with open round eyes)
+    if(extra==='blink'){g.clearRect(L-62,EY-46,Rr-L+124,100);g.lineWidth=14;g.strokeStyle='#111';for(const x of [L,Rr]){g.beginPath();g.moveTo(x-30,EY+2);g.quadraticCurveTo(x,EY+16,x+30,EY+2);g.stroke();}lashes();}
   });
 }
 
@@ -83,7 +87,7 @@ export function makeChar(o){
   if(o.hair)o.hair(head,o);
   if(o.acc)o.acc({g,body,torso,head,la,ra,ll,rl});
   g.scale.setScalar(o.scale||1);
-  return {g,body,torso,head,la,ra,ll,rl,faceMat,setFace:k=>{const t=faceTex(k,!!o.fem);if(faceMat.map!==t){faceMat.map=t;faceMat.needsUpdate=true;}}};
+  return {g,body,torso,head,la,ra,ll,rl,faceMat,setFace:(k,b=false)=>{const t=faceTex(k,!!o.fem,b?'blink':'');if(faceMat.map!==t){faceMat.map=t;faceMat.needsUpdate=true;}}};
 }
 export function walk(c,t,amp=.6,spd=6){const s=Math.sin(t*spd)*amp;c.la.rotation.x=s;c.ra.rotation.x=-s;c.ll.rotation.x=-s;c.rl.rotation.x=s;}
 
