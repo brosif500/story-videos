@@ -39,6 +39,8 @@ export function dogFace(kind){if(dc[kind])return dc[kind];return dc[kind]=canvas
   if(kind==='happy'){c.lineWidth=12;for(const x of [62,194]){c.beginPath();c.moveTo(x-22,74);c.lineTo(x,50);c.lineTo(x+22,74);c.stroke();}}
   else if(kind==='dizzy'){c.lineWidth=7;for(const x of [62,194]){c.beginPath();for(let a=0;a<12;a+=.2){const r=a*2.2;c.lineTo(x+Math.cos(a)*r,64+Math.sin(a)*r);}c.stroke();}}
   else if(kind==='sad'){for(const x of [62,194])E(x);c.lineWidth=9;c.beginPath();c.moveTo(36,26);c.lineTo(84,14);c.moveTo(220,26);c.lineTo(172,14);c.stroke();}
+  else if(kind==='sleep'){c.lineWidth=10;for(const x of [62,194]){c.beginPath();c.arc(x,52,22,.35,Math.PI-.35);c.stroke();}}
+  else if(kind==='soft'){c.lineWidth=10;for(const x of [62,194]){c.beginPath();c.moveTo(x-24,58);c.quadraticCurveTo(x,40,x+24,58);c.stroke();c.beginPath();c.ellipse(x,70,16,16,0,0,Math.PI);c.fill();}}
   else if(kind==='shock'){for(const x of [62,194]){c.beginPath();c.ellipse(x,64,28,38,0,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x+9,50,10,0,7);c.fill();c.fillStyle='#111';}}
   else for(const x of [62,194])E(x);});}
 
